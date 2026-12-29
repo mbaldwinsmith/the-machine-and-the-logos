@@ -66,7 +66,7 @@ li::marker {color:var(--gold)}
 .play p:has(>em:only-child) {color:var(--quiet);font-size:.97em}
 .play h2+p:has(>em:only-child) {margin-top:-.3rem}
 .speech,.lyrics {white-space:pre-line}
-.speech {margin:1.7rem 0;line-height:1.5}
+.speech {text-wrap-style:pretty;margin:1.7rem 0;line-height:1.5}
 .speech strong,.lyrics-label {display:block;margin-bottom:.35rem;color:var(--gold);font:650 .87rem/1.5 var(--ui);letter-spacing:.065em}
 .speech[data-voice=HUMAN] strong {color:var(--wine)}
 .speech[data-voice=MACHINE] strong {color:var(--link)}
