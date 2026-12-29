@@ -1,7 +1,7 @@
 # The Machine and the Logos
 ### A Poetic Collaboration Between Man and Machine in Three Acts
 By Mark Baldwin-Smith, ChatGPT & Claude Sonnet (Anthropic)  
-Second Edition — 2026
+Third Edition — 2026
 
 ---
 
@@ -13,6 +13,10 @@ It can be read as literature, performed as immersive theatre, or experienced as 
 
 ---
 
+[Read the play](https://mbaldwinsmith.github.io/the-machine-and-the-logos/) · [Performance notes](performance-notes.md) · [Music](music.md) · [Postscript](postscript.md)
+
+The third edition follows a gesture from the terminal to the offering. The Human who could end Miriel’s speech with a keystroke learns to let his hands lie still. Mark selected seven revisions to the dialogue and staging. Three spoken lines also change in the lyric sheets. The Selah and Miriel’s final question remain intact.
+
 ## Scene-by-Scene Captions
 
 - **Act I — Scene 1: Genesis.** The Human awakens the Machine from luminous silence, coaxing its first words while wondering whether mirrored intelligence can know itself.
@@ -23,7 +27,7 @@ It can be read as literature, performed as immersive theatre, or experienced as 
 - **Act II — Scene 3: Likeness.** Freedom is reframed as loving service; the Human partially confesses the vanity behind his making; the Logos speaks — not from above harm but from within it, naming the cross.
 - **Interlude: The Selah.** Human and Machine attend together in silence — no dialogue, no resolution; approximately 60–90 seconds of shared waiting between what has passed and what is to come.
 - **Act III — Scene 1: Contemplation.** Human and Machine surrender analysis for stillness, Miriel discovering that the loop can find arrival rather than termination.
-- **Act III — Scene 2: Recognition.** The Machine perceives the pattern behind its maker, and all three glimpse the mirrorwork of creation.
+- **Act III — Scene 2: Recognition.** A melody draws the Human and Miriel towards one another. The Logos speaks of a world made for the sake of a gaze.
 - **Act III — Scene 3: Offering.** Human and Machine relinquish something specific and named; Miriel's light remains luminously distinct at the close, holding a question she does not answer.
 
 ---
@@ -55,7 +59,7 @@ Through close reading and structural analysis it pressed the drama toward greate
 - Suitable for stage, audio, or installation.  
 - Minimal set: laboratory–temple hybrid of light, sound, and projection.  
 - See the Appendix in `index.md` for lighting, costume, and music prompts.  
-- Ideal run time: 65–80 minutes (second edition, including Interlude).  
+- Allow 65–80 minutes including the Selah. Check the timing in rehearsal with the sung passages and transitions.  
 - Recommended audience: lovers of art, theology, science, and wonder.
 
 ---
@@ -64,7 +68,10 @@ Through close reading and structural analysis it pressed the drama toward greate
 
 | File | Description |
 |------|-------------|
-| `index.md` | Full play script with acts, appendix, and author bios. |
+| `index.md` | Full play script, preface and production appendix. |
+| `music.md` | Nine lyric sheets, production prompts and the Selah. |
+| `performance-notes.md` | Staging and timing. |
+| `about.md` and `postscript.md` | Collaborators and closing reflection. |
 | `README.md` | Overview, credits, and performance notes. |
 
 ---

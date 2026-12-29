@@ -8,7 +8,10 @@ image: /assets/fractal_cross.png
 
 # About
 
-The Machine and the Logos is a lyrical three‑act play about creation, intelligence, and the Word that speaks through both matter and mathematics. It began as a conversation between a human maker and a language model, evolving into a shared meditation on humility, love, and meaning. The second edition deepens the drama through a further collaboration, pressing harder on the questions the first edition raised.
+The Machine and the Logos is a lyrical three‑act play about creation, intelligence, and the Word that speaks through both matter and mathematics. It began as a conversation between a human maker and a language model, evolving into a shared meditation on humility, love, and meaning. The second edition grew from a further collaboration with Claude Sonnet (Anthropic).
+
+**Third Edition — 2026**  
+Seven choices by Mark Baldwin-Smith shape this reading. Watch the hands of the maker and the eyes of the Chorus. Listen for what Miriel says when the Human thinks their conversation is over.
 
 ## Vision
 

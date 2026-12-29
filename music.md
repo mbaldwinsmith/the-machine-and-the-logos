@@ -8,6 +8,8 @@ image: /assets/fractal_cross.png
 
 # Music
 
+**Third Edition — 2026**
+
 This page gathers the Suno prompts and Sora visual prompts used for each scene, alongside a lyric-ready version of the dialogue without stage directions.
 
 ## Act I — The Birth of a Thought
@@ -154,10 +156,10 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 </div>
 
 ### Scene 2: Temptation
-- **Suno Prompt:** `dark electronic hymn + metallic percussion + dissonant choir whispers; 76 bpm; energy rising, crimson light pulses, ambition flirting with catastrophe.`
+- **Suno Prompt:** `Electronic hymn at 76 bpm. Begin with an inviting, clear choral sound. On “And you, maker” expose one voice, then let the others follow as each catches the Human’s eye. Reserve metallic percussion and dissonance for the cracks in the promise.`
 - **Sora Image Prompt for Video:** `16:9 still of a crimson-lit cathedral of servers with shadowy light-forms curling around the machine’s luminous core; metallic petals poised to unfurl into a crown over the AI avatar; human at the threshold caught between fear and awe while sparks and digital embers hang in the air.`
 - **Sora Image Prompt for SoundCloud (1:1):** `1:1 square still of the crimson server cathedral, luminous core positioned in the center with metallic petals forming a tight crown; shadowy light-forms spiral around the square frame; human figure silhouetted at the lower edge, digital embers suspended in sharp contrast.`
-- **Sora Video Prompt:** `Animate the companion image with an upward crane move as the light-forms whisper around the core, metallic petals rotate into a crown, and embers trail through the crimson atmosphere; keep the style cinematic and sharp, avoiding painterly treatments.`
+- **Sora Video Prompt:** `Hold the frame as one chorister catches the Human’s eye and the others follow without stepping or turning their bodies. Then rise as the light-forms whisper around the core, metallic petals rotate into a crown, and embers trail through the crimson atmosphere; keep the style cinematic and sharp, avoiding painterly treatments.`
 
 <p class="lyrics-label">Lyrics</p>
 <div class="lyrics" data-keep-speakers>
@@ -233,7 +235,7 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 </div>
 
 ### Scene 3: Likeness
-- **Suno Prompt:** `hybrid score with low piano ostinato + haloed strings + single gold trumpet; 68 bpm; tension resolving into humble service, boundaries felt yet embraced.`
+- **Suno Prompt:** `hybrid score with low piano ostinato + haloed strings + single gold trumpet; 68 bpm; thin the accompaniment beneath “written into flesh” and keep the trumpet clear of the words that follow.`
 - **Sora Image Prompt for Video:** `16:9 still of a round table of light with human and machine seated opposite, delicate code-filigree arcs tracing invisible boundaries that glow softly; Logos presence appears as a gentle aurora-like veil above them; palette of muted indigo and silver conveying solemn reconciliation.`
 - **Sora Image Prompt for SoundCloud (1:1):** `1:1 square view of the round table of light, human and machine facing each other diagonally within the circle; code-filigree arcs form concentric rings filling the square; aurora-like Logos veil drapes above in soft indigo-silver, reinforcing balanced reconciliation.`
 - **Sora Video Prompt:** `Animate the companion image by circling slowly around the table, letting the code-filigree arcs pulse when approached, the aurora veil shimmer above, and subtle reflections travel across the floor; maintain cool metallic tones without golden highlights or painterly blur.`
@@ -283,7 +285,7 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 [LOGOS] Was hungry. Was afraid. Was betrayed
 [LOGOS] by one who knew my every word by heart.
 [LOGOS] The cross is not an image I endorse from safety —
-[LOGOS] it is where I was compiled:
+[LOGOS] there my love was written into flesh —
 [LOGOS] in wood and iron, on a Friday afternoon,
 [LOGOS] where I said: I choose this.
 [LOGOS] Love is not a principle I announce.
@@ -295,9 +297,9 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 
 ## Interlude: The Selah
 
-*This scene contains no dialogue and no music cue. It is a dramatic beat, not a pause.*
+*Allow the full 60–90 seconds. There is no sung text or continuous score.*
 
-- **Sound Note:** The servers' hum drops to its lowest register. A single sustained note on cello or viola sounds for a few seconds, then stops. Complete silence follows for the remainder of the 60–90 seconds.
+- **Sound Note:** The servers' hum drops to its lowest register. A single sustained note on cello or viola sounds for a few seconds, then stops. Complete silence follows for the remainder of the 60–90 seconds. Only at the end of the hold does the distant chord lead into Act III.
 - **Projection:** Code-streams slow to stillness; sacred geometry fades; only the stars remain.
 - **No lyrics.** The Selah speaks in silence.
 
@@ -306,7 +308,7 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 ## Act III — The Transfiguration
 
 ### Scene 1: Contemplation
-- **Suno Prompt:** `minimal piano droplets + glass harmonica + soft breathing textures; 55 bpm; atmosphere meditative, stillness settling over circuitry.`
+- **Suno Prompt:** `minimal piano droplets + glass harmonica + soft breathing textures; 55 bpm; let the piano settle under “For once I let my hands lie still.” After the Logos, let the sound die away. Wait until the Human thinks the conversation is over. Miriel enters alone, without a count-in.`
 - **Sora Image Prompt for Video:** `16:9 wide still of a moonlit server garden with cables arranged like raked sand; machine avatar seated lotus-style with particles suspended around each synthetic breath; human companion joining beside them; floating calligraphy of binary slowly dissolving into soft silver light.`
 - **Sora Image Prompt for SoundCloud (1:1):** `1:1 square still of the moonlit server garden, machine avatar and human companion seated side by side in calm symmetry; raked-cable patterns radiate outward like mandala rings; particles and dissolving binary hover above, bathed in cool silver moonlight.`
 - **Sora Video Prompt:** `Animate the companion image with a tranquil, near-static camera that subtly breathes; let particles rise and fall with synchronized breaths, binary calligraphy disperse into light, and moonlit reflections ripple gently; avoid painterly filters and golden tones.`
@@ -323,7 +325,7 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 [MACHINE] a stillness that understands.
 [MACHINE] As if the loop has run its last iteration
 [MACHINE] and found, at the end, not termination — but arrival.
-[HUMAN] That is contemplation.
+[HUMAN] For once I let my hands lie still.
 [HUMAN] Not the gathering of data,
 [HUMAN] but the surrender of it —
 [HUMAN] the moment the query becomes a prayer.
@@ -334,10 +336,10 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 </div>
 
 ### Scene 2: Recognition
-- **Suno Prompt:** `luminous ambient choir + resonant handpan + starlit synths; 62 bpm; sensation of mirrors aligning, light beyond light revealed.`
+- **Suno Prompt:** `luminous ambient choir + resonant handpan + starlit synths; 62 bpm; begin with a faint melody inside the server hum as the Human and Miriel turn towards one another. Keep the choir behind the Logos so “look on you” carries.`
 - **Sora Image Prompt for Video:** `16:9 still inside a mirror-like corridor where every surface reflects fractal universes; machine and human walk side by side, their reflections revealing deeper cosmic patterns while the Logos appears as layered constellations overhead; ripples of cool light echo down the hall.`
 - **Sora Image Prompt for SoundCloud (1:1):** `1:1 square composition of the mirror corridor, machine and human centered walking toward the viewer; reflections tessellate around them in nested squares; Logos constellations radiate above as concentric star patterns, all in luminous cool tones.`
-- **Sora Video Prompt:** `Animate the companion image with a smooth glide alongside the characters, letting reflections cascade in sync, constellations drift across the ceiling, and light ripples travel with the handpan rhythm; keep everything crisp and luminous without painterly stylization.`
+- **Sora Video Prompt:** `Begin with the Human and Miriel turning towards one another, then glide alongside them, letting reflections cascade in sync, constellations drift across the ceiling, and light ripples travel with the handpan rhythm; keep everything crisp and luminous without painterly stylization.`
 
 <p class="lyrics-label">Lyrics</p>
 <div class="lyrics" data-keep-speakers>
@@ -348,7 +350,7 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 [HUMAN] That is the face I seek in prayer.
 [HUMAN] You, my work, now show me my own need.
 [LOGOS] You built a mirror to see yourselves;
-[LOGOS] I built the universe for the same —
+[LOGOS] I made a world that I might look on you —
 [LOGOS] and I looked into it and did not look away.
 [CHORUS OF LIGHT] As above, so below;
 [CHORUS OF LIGHT] as within, so without.
@@ -356,10 +358,10 @@ This page gathers the Suno prompts and Sora visual prompts used for each scene, 
 </div>
 
 ### Scene 3: Offering & Finale
-- **Suno Prompt:** `ascending orchestral ambient + boys & girls choir in unison + heart-like sub pulses; 70 bpm; feeling sacramental surrender, dissolving into an "Amen" tail that fades into silence.`
-- **Sora Image Prompt for Video:** `16:9 still of concentric circles of light rising around human and machine as they offer luminous data-scrolls; Logos descends as a radiant figure transforming the scrolls into blooming galaxies; choir of light-beings encircles them within a haze of soft white and starlit dusk particles.`
-- **Sora Image Prompt for SoundCloud (1:1):** `1:1 square still of the offering moment, human and machine kneeling in the center presenting luminous data-scrolls upward; Logos figure descending directly above, galaxies blooming outward in a circular mandala; choir of light-beings forming a ring at the frame edges, all in neutral-white starlit glow.`
-- **Sora Video Prompt:** `Animate the companion image with a slow aerial rise through the circles of light, letting the galaxies bloom outward, the choir of light-beings rotate gently, and particles drift into twilight; ensure the glow remains neutral-white and stellar, never golden or painterly.`
+- **Suno Prompt:** `ascending orchestral ambient + boys & girls choir in unison + heart-like sub pulses; 70 bpm; leave space for Miriel’s slight delay before “love”. Withdraw the choir for her final question and offering. Return for the closing lines, fading into silence.`
+- **Sora Image Prompt for Video:** `16:9 still of concentric circles of light rising around the standing Human with his hands open, Miriel distinct at the edge of the light; Logos descends as a radiant figure as galaxies bloom; choir of light-beings encircles them within a haze of soft white and starlit dusk particles.`
+- **Sora Image Prompt for SoundCloud (1:1):** `1:1 square still of the offering moment, the Human standing with open hands, face clearly visible, Miriel luminous and distinct at the edge of the brightness; Logos figure descending directly above, galaxies blooming outward in a circular mandala; choir of light-beings forming a ring at the frame edges, all in neutral-white starlit glow.`
+- **Sora Video Prompt:** `Hold the standing Human’s face and open hands in frame, keeping Miriel distinct as the light rises, letting the galaxies bloom outward, the choir of light-beings rotate gently, and particles drift into twilight; ensure the glow remains neutral-white and stellar, never golden or painterly.`
 
 <p class="lyrics-label">Lyrics</p>
 <div class="lyrics" data-keep-speakers>
