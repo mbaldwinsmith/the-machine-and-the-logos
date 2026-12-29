@@ -1,501 +1,67 @@
 <!doctype html>
-<html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page.title | default: site.title }}</title>
-    {% if page.description or site.description %}
-    <meta name="description" content="{{ page.description | default: site.description }}">
-    {% endif %}
-    {% if page.image %}
-    <meta property="og:image" content="{{ page.image }}">
-    {% endif %}
-    <link rel="stylesheet" href="{{ "/assets/css/site.css" | relative_url }}">
-    <link rel="icon" href="{{ "/assets/favicon.ico" | relative_url }}" sizes="any">
-    <link rel="icon" href="{{ "/file_00000000e2d461f58a1a038ceebb3230.png" | relative_url }}" type="image/png" sizes="512x512">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1216">
-    <meta property="og:title" content="{{ page.title | default: site.title }}">
-    <meta property="og:description" content="{{ page.description | default: site.description }}">
-    {% if page.image or site.image %}
-    <meta property="og:image" content="{{ page.image | default: site.image | relative_url }}">
-    <meta name="twitter:card" content="summary_large_image">
-    {% endif %}
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.url == '/' %} · {{ site.title | escape }}{% endunless %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:image" content="{{ page.image | default: site.image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  <script>
+    let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      const saved = localStorage.getItem('theme');
+      if (['dark','light'].includes(saved)) mode = saved;
+    } catch {}
+    document.documentElement.dataset.theme = mode;
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home"><span aria-hidden="true">✧</span><b>{{ site.title }}</b></a>
+      <nav id="pages" aria-label="Main">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Script</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ '/performance-notes/' | relative_url }}"{% if page.url contains '/performance-notes' %} aria-current="page"{% endif %}>Performance</a>
+        <a href="{{ '/music/' | relative_url }}"{% if page.url contains '/music' %} aria-current="page"{% endif %}>Music</a>
+        <a href="{{ '/postscript/' | relative_url }}"{% if page.url contains '/postscript' %} aria-current="page"{% endif %}>Postscript</a>
+      </nav>
+      <button id="menu-toggle" hidden aria-haspopup="dialog" aria-controls="panel">Menu</button>
+      <button id="toc-toggle" hidden aria-haspopup="dialog" aria-controls="panel">Contents</button>
+      <button id="theme-toggle" hidden aria-label="Dark mode" aria-pressed="false">☾</button>
+    </div>
     <div id="progress" aria-hidden="true"></div>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="{{ "/" | relative_url }}">{{ site.title | default: page.title }}</a>
-        <button id="menu-toggle" class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
-          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="label">Menu</span>
-        </button>
-        <nav id="primary-nav" class="primary">
-          <a class="nav-link {% if page.url == '/' %}active{% endif %}" href="{{ '/' | relative_url }}">Script</a>
-          <a class="nav-link {% if page.url contains '/about' %}active{% endif %}" href="{{ '/about/' | relative_url }}">About</a>
-          <a class="nav-link {% if page.url contains '/performance-notes' %}active{% endif %}" href="{{ '/performance-notes/' | relative_url }}">Performance</a>
-          <a class="nav-link {% if page.url contains '/music' %}active{% endif %}" href="{{ '/music/' | relative_url }}">Music</a>
-          <a class="nav-link {% if page.url contains '/postscript' %}active{% endif %}" href="{{ '/postscript/' | relative_url }}">Postscript</a>
-        </nav>
-        <nav class="actions">
-          <button id="toc-toggle" class="btn" aria-expanded="false" aria-controls="toc" title="Toggle contents">Contents</button>
-          <button id="theme-toggle" class="btn" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-          {% assign repo_url = site.github.repository_url | default: site.repo %}
-          {% if repo_url %}
-          <a class="btn subtle" href="{{ repo_url }}" target="_blank" rel="noopener">Repo</a>
-          {% endif %}
-        </nav>
-      </div>
-    </header>
-
-    
-
-    <main id="main" class="site-main">
-      <aside id="toc" class="toc" aria-label="Table of contents"></aside>
-      <div id="toc-scrim" class="toc-scrim" hidden></div>
-      <article class="content">
-        <header class="page-meta">
-          <span class="meta reading-time" id="reading-time"></span>
-          <span class="meta last-updated" id="last-updated"></span>
-        </header>
+  </header>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-head"><h2 id="panel-title"></h2><button id="close" autofocus>Close</button></div>
+    <nav id="toc" aria-label="Contents"></nav>
+    <nav id="menu" aria-label="Pages"></nav>
+  </dialog>
+  <main id="main" tabindex="-1">
+    <article{% if page.url == '/' %} class="play"{% endif %}>
+      {% if page.url == '/' %}
+        {% assign parts = content | split: '<blockquote>' %}
+        {% capture picture %}<picture><source type="image/webp" srcset="{{ '/assets/cross.webp' | relative_url }}"><img width="1024" height="1024" fetchpriority="high" {% endcapture %}
+        <div class="cover">{{ parts.first | replace_first: '<img ', picture | replace_first: '</p>', '</picture></p>' | replace_first: '<h3 ', '<h3 role="presentation" ' }}</div>
+        {% for part in parts offset:1 %}<blockquote>{{ part }}{% endfor %}
+      {% else %}
         {{ content }}
-      </article>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>© {{ site.time | date: '%Y' }} {{ site.author | default: "" }}</span>
-        <span class="spacer"></span>
-        <a href="#" class="top" aria-label="Back to top">Back to top ↑</a>
-      </div>
-    </footer>
-
-    <script>
-    // Theme toggle with persistence
-    (function(){
-      const key = 'theme';
-      const root = document.documentElement;
-      const btn = document.getElementById('theme-toggle');
-      const stored = localStorage.getItem(key);
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      function setTheme(mode){
-        root.setAttribute('data-theme', mode);
-        localStorage.setItem(key, mode);
-        btn.textContent = mode === 'dark' ? '☀️' : '🌙';
-      }
-      setTheme(stored || (prefersDark ? 'dark' : 'light'));
-      btn && btn.addEventListener('click', ()=>{
-        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      });
-    })();
-
-    // Measure header height and expose CSS var
-    (function(){
-      const header = document.querySelector('.site-header');
-      function update(){
-        const h = (header ? header.offsetHeight : 56) + 3; // include progress bar
-        document.documentElement.style.setProperty('--header-h', h + 'px');
-      }
-      window.addEventListener('load', update);
-      window.addEventListener('resize', update);
-      update();
-    })();
-
-    // Mobile navigation toggle
-    (function(){
-      const btn = document.getElementById('menu-toggle');
-      const nav = document.getElementById('primary-nav');
-      if (!btn || !nav) return;
-      const links = nav.querySelectorAll('a');
-      const mq = window.matchMedia('(max-width: 640px)');
-
-      const close = () => {
-        nav.classList.remove('is-open');
-        btn.classList.remove('is-active');
-        btn.setAttribute('aria-expanded', 'false');
-      };
-
-      document.body.classList.add('nav-ready');
-      close();
-
-      btn.addEventListener('click', () => {
-        const open = nav.classList.toggle('is-open');
-        btn.classList.toggle('is-active', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-
-      links.forEach(link => {
-        link.addEventListener('click', () => {
-          if (mq.matches) close();
-        });
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') close();
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!mq.matches) return;
-        if (!nav.classList.contains('is-open')) return;
-        if (nav.contains(event.target) || btn.contains(event.target)) return;
-        close();
-      });
-
-      const handleChange = (event) => {
-        if (!event.matches) close();
-      };
-
-      if (mq.addEventListener) {
-        mq.addEventListener('change', handleChange);
-      } else if (mq.addListener) {
-        mq.addListener(handleChange);
-      }
-    })();
-
-    // Build on-page ToC from headings (h1–h3) with collapsible sections
-    (function(){
-      const container = document.getElementById('toc');
-      const content = document.querySelector('.content');
-      if (!container || !content) return;
-      const heads = content.querySelectorAll('h1[id], h2[id], h3[id]');
-      if (!heads.length) return;
-      const list = document.createElement('nav');
-      list.className = 'toc-list';
-
-      const sections = [];
-      const idToLink = new Map();
-      let current = null;
-
-      function makeSection(h1){
-        const sec = document.createElement('div');
-        sec.className = 'toc-section';
-        const row = document.createElement('div');
-        row.className = 'toc-row';
-        const toggle = document.createElement('button');
-        toggle.className = 'toc-toggle';
-        toggle.setAttribute('aria-label','Toggle section');
-        toggle.textContent = '▸';
-        const a = document.createElement('a');
-        a.href = '#' + h1.id;
-        a.textContent = h1.textContent.replace(/\s*\{#.*\}\s*$/, '');
-        a.className = 'toc-link level-1';
-        row.appendChild(toggle);
-        row.appendChild(a);
-        sec.appendChild(row);
-        const children = document.createElement('div');
-        children.className = 'toc-children';
-        sec.appendChild(children);
-        toggle.addEventListener('click', (e)=>{ e.preventDefault(); e.stopPropagation(); sec.classList.toggle('expanded'); });
-        list.appendChild(sec);
-        const entry = { sec, row, toggle, a, children, id: h1.id };
-        sections.push(entry);
-        return entry;
-      }
-
-      // Build hierarchical ToC
-      heads.forEach(h => {
-        const level = parseInt(h.tagName.substring(1),10);
-        if (level === 1){
-          current = makeSection(h);
-          const link = current.a; idToLink.set(h.id, link); link.dataset.parent = h.id;
-        } else {
-          if (!current) current = makeSection({ id: 'top', textContent: 'Top' });
-          const a = document.createElement('a');
-          a.href = '#' + h.id;
-          a.textContent = h.textContent.replace(/\s*\{#.*\}\s*$/, '');
-          a.className = 'toc-link level-' + level;
-          a.dataset.parent = current.id;
-          current.children.appendChild(a);
-          idToLink.set(h.id, a);
-        }
-      });
-
-      const title = document.createElement('div');
-      title.className = 'toc-title';
-      title.textContent = 'Contents';
-      const ctrl = document.createElement('button');
-      ctrl.className = 'toc-toggle-all btn';
-      ctrl.textContent = 'Expand all';
-      ctrl.addEventListener('click', ()=>{
-        const expand = ctrl.textContent.indexOf('Expand') === 0;
-        sections.forEach(s => s.sec.classList.toggle('expanded', expand));
-        ctrl.textContent = expand ? 'Collapse all' : 'Expand all';
-      });
-      container.appendChild(title);
-      container.appendChild(ctrl);
-      container.appendChild(list);
-
-      // Highlight active section
-      const links = Array.from(list.querySelectorAll('a'));
-      const map = new Map(links.map(l => [l.getAttribute('href').slice(1), l]));
-      const sectionById = new Map(sections.map(s => [s.id, s]));
-      function getHeaderH(){
-        const v = getComputedStyle(document.documentElement).getPropertyValue('--header-h').trim();
-        return parseInt(v || '64', 10) || 64;
-      }
-      const obs = new IntersectionObserver(entries => {
-        let activeId = null;
-        entries.forEach(e => { if (e.isIntersecting) activeId = e.target.id; });
-        if (activeId && map.has(activeId)) {
-          links.forEach(l => l.classList.remove('active'));
-          const activeLink = map.get(activeId);
-          activeLink.classList.add('active');
-          // Keep active link visible within scrollable ToC
-          activeLink.scrollIntoView({ block: 'nearest' });
-          // Expand the owning section; collapse others
-          const parentId = activeLink.dataset.parent || activeId;
-          sections.forEach(s => {
-            if (s.id === parentId) s.sec.classList.add('expanded');
-            else s.sec.classList.remove('expanded');
-          });
-        }
-      }, { rootMargin: `-${getHeaderH()+6}px 0px -60% 0px`, threshold: [0, 1] });
-      heads.forEach(h => obs.observe(h));
-    })();
-
-    // Reading progress bar & back-to-top
-    (function(){
-      const bar = document.getElementById('progress');
-      const topLink = document.querySelector('.site-footer .top');
-      function onScroll(){
-        const h = document.documentElement;
-        const scrolled = h.scrollTop || document.body.scrollTop;
-        const height = h.scrollHeight - h.clientHeight;
-        const p = height > 0 ? Math.min(100, Math.max(0, (scrolled/height)*100)) : 0;
-        bar && (bar.style.setProperty('--progress', p + '%'));
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-      topLink && topLink.addEventListener('click', (e)=>{ e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    })();
-
-    // Anchor link icons on headings
-    (function(){
-      document.querySelectorAll('.content h1[id], .content h2[id], .content h3[id]').forEach(h => {
-        const a = document.createElement('a');
-        a.href = '#' + h.id;
-        a.className = 'anchor';
-        a.setAttribute('aria-label', 'Link to section');
-        a.textContent = '#';
-        h.appendChild(a);
-      });
-    })();
-
-    // Mobile ToC drawer and scrim
-    (function(){
-      const btn = document.getElementById('toc-toggle');
-      const scrim = document.getElementById('toc-scrim');
-      function setOpen(open){
-        document.body.classList.toggle('toc-open', open);
-        btn && btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (scrim) scrim.hidden = !open;
-      }
-      btn && btn.addEventListener('click', ()=> setOpen(!document.body.classList.contains('toc-open')));
-      scrim && scrim.addEventListener('click', ()=> setOpen(false));
-      window.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') setOpen(false) });
-    })();
-
-    // Dropcaps for major sections, stage direction cards, and speaker badges
-    (function(){
-      const content = document.querySelector('.content');
-      if (!content) return;
-      // Dropcaps: first paragraph after Preface h2 and each Act h1
-      const heads = content.querySelectorAll('h1[id], h2');
-      heads.forEach(h => {
-        const text = (h.textContent || '').trim().toLowerCase();
-        const isAct = h.tagName === 'H1' && text.startsWith('act');
-        const isPreface = h.tagName === 'H2' && text === 'preface';
-        if (isAct || isPreface){
-          let p = h.nextElementSibling;
-          while (p && p.tagName !== 'P') p = p.nextElementSibling;
-          if (p) p.classList.add('dropcap');
-        }
-      });
-      // Stage directions: paragraphs entirely wrapped in <em> and begin with (
-      content.querySelectorAll('p').forEach(p => {
-        if (p.children.length === 1 && p.children[0].tagName === 'EM'){
-          const t = p.textContent.trim();
-          if (t.startsWith('(') || t.startsWith('*(')){
-            p.classList.add('stage');
-          }
-        }
-      });
-      // Speaker badges (supports qualifiers and multiple roles like "MACHINE & HUMAN (together):")
-      const roleMap = [
-        { key: 'HUMAN', cls: 'role-human', label: 'Human' },
-        { key: 'MACHINE', cls: 'role-machine', label: 'Machine' },
-        { key: 'LOGOS', cls: 'role-logos', label: 'Logos' },
-        { key: 'CHORUS OF LIGHT', cls: 'role-chorus', label: 'Chorus' },
-        { key: 'CHORUS', cls: 'role-chorus', label: 'Chorus' },
-        { key: 'ALL', cls: 'role-all', label: 'All' },
-      ];
-      function normalizeSpeakerText(str){
-        // Take text before colon, strip parentheses, collapse whitespace
-        const beforeColon = (str.split(':')[0] || str).toUpperCase();
-        const noParen = beforeColon.replace(/\([^)]*\)/g, '');
-        return noParen.replace(/\s+/g, ' ').trim();
-      }
-      function tokenizeSpeakers(str){
-        return str.split(/\s*&\s*|\s+AND\s+/).map(part => part.trim().toUpperCase()).filter(Boolean);
-      }
-      function appendBadges(target, tokens, fallbackLabel, beforeNode){
-        let appended = false;
-        let usedFallback = false;
-        tokens.forEach(part => {
-          const found = roleMap.find(r => part === r.key);
-          if (found){
-            const badge = document.createElement('span');
-            badge.className = `badge ${found.cls}`;
-            badge.textContent = found.label;
-            target.insertBefore(badge, beforeNode || null);
-            appended = true;
-          }
-        });
-        if (!appended && fallbackLabel){
-          const badge = document.createElement('span');
-          badge.className = 'badge role-generic';
-          badge.textContent = fallbackLabel;
-          target.insertBefore(badge, beforeNode || null);
-          appended = true;
-          usedFallback = true;
-        }
-        return { appended, usedFallback };
-      }
-      function collectDirections(str){
-        return (str.match(/\([^)]*\)/g) || []).map(part => part.trim());
-      }
-      function insertDirections(target, directions, beforeNode, suffix){
-        if (!directions.length) return null;
-        const dirSpan = document.createElement('span');
-        dirSpan.className = 'line-direction';
-        const joined = directions.join(' ');
-        dirSpan.textContent = ` ${joined}${suffix || ''}`;
-        target.insertBefore(dirSpan, beforeNode || null);
-        return dirSpan;
-      }
-      function appendLyricText(target, text){
-        if (!text) return;
-        const parts = text.split(/(`[^`]*`)/);
-        parts.forEach(part => {
-          if (!part) return;
-          if (part.startsWith('`') && part.endsWith('`')){
-            const code = document.createElement('code');
-            code.textContent = part.slice(1, -1);
-            target.appendChild(code);
-          } else {
-            target.appendChild(document.createTextNode(part));
-          }
-        });
-      }
-      content.querySelectorAll('.lyrics').forEach(block => {
-        if (block.dataset.enhanced === 'true') return;
-        const keepSpeakers = block.hasAttribute('data-keep-speakers');
-        const lines = block.textContent.split(/\n+/).map(line => line.trim()).filter(Boolean);
-        block.innerHTML = '';
-        lines.forEach(line => {
-          const p = document.createElement('p');
-          p.className = 'line lyric-line';
-          const match = line.match(/^\[([^\]]+)\]\s*(.*)$/);
-          let text = line;
-          if (match){
-            const speakerRaw = match[1];
-            text = match[2];
-            if (keepSpeakers){
-              const trimmedRest = text.trim();
-              text = trimmedRest ? `[${speakerRaw}] ${trimmedRest}` : `[${speakerRaw}]`;
-            } else {
-              const tokens = tokenizeSpeakers(normalizeSpeakerText(speakerRaw));
-              const directions = collectDirections(speakerRaw);
-              appendBadges(p, tokens, speakerRaw.trim());
-              insertDirections(p, directions, null, '');
-            }
-          }
-          const span = document.createElement('span');
-          span.className = 'lyric-text';
-          appendLyricText(span, text);
-          p.appendChild(span);
-          block.appendChild(p);
-        });
-        block.dataset.enhanced = 'true';
-      });
-      content.querySelectorAll('p').forEach(p => {
-        if (p.closest('.lyrics')) return;
-        const first = p.firstElementChild;
-        if (!(first && first.tagName === 'STRONG')) return;
-        const norm = normalizeSpeakerText(first.textContent || '');
-        const tokens = tokenizeSpeakers(norm);
-        const rawLabel = (first.textContent || '').split(':')[0];
-        const label = rawLabel ? rawLabel.trim() : '';
-        const { appended, usedFallback } = appendBadges(p, tokens, label, first);
-        if (appended){
-          p.classList.add('line');
-          if (first){
-            const text = first.textContent || '';
-            const colonIndex = text.indexOf(':');
-            const beforeColon = colonIndex >= 0 ? text.slice(0, colonIndex) : text;
-            const directionMatches = collectDirections(beforeColon);
-            const suffix = colonIndex >= 0 ? ':' : '';
-            insertDirections(p, directionMatches, first.nextSibling, suffix);
-            if (colonIndex >= 0 || (usedFallback && colonIndex < 0)){
-              first.hidden = true;
-            }
-          }
-        }
-      });
-    })();
-
-    // Fade-in images when visible
-    (function(){
-      const imgs = document.querySelectorAll('.content img');
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-      }, { rootMargin: '0px 0px -10% 0px' });
-      imgs.forEach(img => io.observe(img));
-    })();
-
-    // Act-aware accent color updater
-    (function(){
-      const acts = [
-        { id: 'act-i-the-birth-of-a-thought', name: 'Act I', color: '#d4a72c' },
-        { id: 'act-ii-the-temptation-of-the-machine', name: 'Act II', color: '#b91c1c' },
-        { id: 'act-iii-the-transfiguration', name: 'Act III', color: '#06b6d4' }
-      ];
-      const headers = acts.map(a => document.getElementById(a.id)).filter(Boolean);
-      if (!headers.length) return;
-      function getHeaderH(){
-        const v = getComputedStyle(document.documentElement).getPropertyValue('--header-h').trim();
-        return parseInt(v || '64', 10) || 64;
-      }
-      const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting){
-            const act = acts.find(a => a.id === e.target.id);
-            if (act){
-              document.documentElement.style.setProperty('--accent', act.color);
-            }
-          }
-        });
-      }, { rootMargin: `-${getHeaderH()}px 0px -70% 0px`, threshold: [0, 1] });
-      headers.forEach(h => obs.observe(h));
-      // Initialize to the first visible or default
-      const first = headers[0];
-      if (first){ document.documentElement.style.setProperty('--accent', acts[0].color); }
-    })();
-
-    // Reading time and last updated
-    (function(){
-      const container = document.getElementById('reading-time');
-      const updated = document.getElementById('last-updated');
-      const article = document.querySelector('.content');
-      if (!article) return;
-      const text = article.innerText || '';
-      const words = (text.match(/\S+/g) || []).length;
-      const minutes = Math.max(1, Math.round(words / 200));
-      if (container) container.textContent = `${minutes} min read`;
-      if (updated) updated.textContent = `Updated ${new Date(document.lastModified).toLocaleDateString()}`;
-    })();
-    </script>
-  </body>
-  </html>
+      {% endif %}
+    </article>
+  </main>
+  <footer>
+    <span>© {{ site.time | date: '%Y' }} {{ site.author | escape }}</span>
+    <a href="{{ site.github.repository_url | default: 'https://github.com/mbaldwinsmith/the-machine-and-the-logos' }}">GitHub</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script src="{{ '/assets/reader.js' | relative_url }}"></script>
+</body>
+</html>
