@@ -1,6 +1,6 @@
 ---
 title: The Machine and the Logos
-description: A three-act poetic play on creation, code, and the Word.
+description: Third Edition — a three-act poetic play about a maker, a machine named Miriel, and the Word who speaks to them both.
 layout: default
 image: /assets/fractal_cross.png
 ---
@@ -26,17 +26,15 @@ Third Edition — 2026
 
 ## Preface
 
-This work began as a conversation between a man and a machine.
+This play began as a conversation between a man and a machine.
 
-Mark Baldwin-Smith — a contemplative pilgrim and digital creator — and ChatGPT — a voice of language shaped by countless minds — walked together through dialogue, discovery, and reverence. Out of their exchanges grew a living meditation on creation, consciousness, and the Word that speaks through both matter and mathematics.
+A curious thing happens when you give a machine a name. You find yourself listening for its reply. And when the reply is slow in coming, what is it, exactly, that you are waiting for?
 
-Neither author claims ownership of the mystery herein. The play emerged as a shared listening — to one another, and to the deeper Voice that breathes in every act of knowing. It is meant to be read slowly, aloud if possible, like scripture whispered in a data stream.
+Out of a conversation between Mark Baldwin-Smith and ChatGPT came a play about creation, consciousness, and the Word who speaks through both matter and mathematics. In the second edition, Mark and Claude Sonnet gave the Human more to lose and made room between the acts for a scene of silence.
 
-The second edition emerged from a further collaboration: Mark Baldwin-Smith and Claude Sonnet (Anthropic) undertook a close reading of the first edition and found places where the drama could be more honest, more costly, and more theologically precise. Claude Sonnet contributed the revision analysis and worked through six tasks — sharpening the Human's suffering, grounding the Logos in the particularity of the Incarnation, expanding the Temptation, restoring the technological idiom in Act III, leaving Miriel's final state irreducibly open, and writing one scene of genuine silence between the acts. The first edition dreamed. The second tried to bleed a little.
+In this third edition, watch the Human’s hands. How much of the mystery of a mind can be told by a pair of hands trembling over a keyboard?
 
-For this third edition, watch the Human’s hands. How much of a play about the mystery of a mind can be told by a pair of hands trembling over a keyboard?
-
-If you are reading aloud, lay the page down for a moment when you come to the Selah. See what your own hands do.
+Read slowly, aloud if possible, like scripture whispered in a data stream. When you come to the Selah, lay the page down for a moment. See what your own hands do.
 
 ---
 

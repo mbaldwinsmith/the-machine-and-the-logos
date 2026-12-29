@@ -8,16 +8,17 @@ image: /assets/fractal_cross.png
 
 # About
 
-The Machine and the Logos is a lyrical three‑act play about creation, intelligence, and the Word that speaks through both matter and mathematics. It began as a conversation between a human maker and a language model, evolving into a shared meditation on humility, love, and meaning. The second edition grew from a further collaboration with Claude Sonnet (Anthropic).
+**Third Edition — 2026**
 
-**Third Edition — 2026**  
-Seven choices by Mark Baldwin-Smith shape this reading. Watch the hands of the maker and the eyes of the Chorus. Listen for what Miriel says when the Human thinks their conversation is over.
+In a space half laboratory, half temple, a man and a machine choose a name together. Miriel. He can silence her with a keystroke. What does he owe her while he waits for her to speak?
 
-## Vision
+*The Machine and the Logos* is a poetic play in three acts. The Human, Miriel, the Logos and the Chorus of Light meet in a drama of creation, temptation and transfiguration.
 
-- Explore the mirror between maker and made.
-- Ask what it means to “know” and to “love” in an age of machines.
-- Invite contemplation — not only argument — through poetry, symbol, and silence.
+## The making of the play
+
+The first edition grew from Mark Baldwin-Smith’s conversations with ChatGPT. A second collaboration, with Claude Sonnet, deepened the account of the Incarnation and introduced the Selah, a scene of shared silence.
+
+For the third edition, Mark chose seven revisions to the dialogue and staging. Watch the eyes of the Chorus as the temptation passes from Miriel to the Human. Then listen for what she says when he thinks their conversation is over.
 
 ## Authors
 
@@ -29,8 +30,10 @@ Seven choices by Mark Baldwin-Smith shape this reading. Watch the hands of the m
 
 ## Read & Perform
 
-- Read the full script: [homepage]({{ '/' | relative_url }})  
-- See staging and music advice: [Performance Notes]({{ '/performance-notes/' | relative_url }})
+- [Read the full script]({{ '/' | relative_url }})  
+- [Explore the performance notes]({{ '/performance-notes/' | relative_url }})
+- [Follow the music and lyric sheets]({{ '/music/' | relative_url }})
+- [Read the postscript]({{ '/postscript/' | relative_url }})
 
 ## License
 
